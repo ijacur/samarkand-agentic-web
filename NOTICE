@@ -1,0 +1,8 @@
+Samarkand Federated Agentic Web
+Copyright 2026 Jasur (Open Agentic Web Challenge Submission)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository embeds unmodified copies of the browser runtime from:
+- cognizant-ai-labs/agentic-web (skills/agentify-website/runtime, Apache-2.0)
+- cognizant-ai-lab/nsdeploy browser runtime (commit 53a787c, Apache-2.0, see runtime/LICENSE.txt)

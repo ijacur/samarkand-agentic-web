@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Samarkand Express Courier: calculate zone and weight fees, schedule or cancel local pickups, and track parcels across Samarkand.">
+    <title>Samarkand Express Courier · Local Pickup &amp; Parcel Dispatch</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Samarkand <span>Express Courier</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#zones">Zones &amp; Rates</a>
+        <a href="#quote">Quote</a>
+        <a href="#dispatch">Schedule Pickup</a>
+        <a href="#lookup">Track &amp; Cancel</a>
+        <a href="#assistant">Ask Assistant</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome-heading">
+        <p class="eyebrow">Same-Day &amp; Scheduled Local Dispatch · Samarkand, Uzbekistan</p>
+        <h1 id="welcome-heading">Fast, transparent parcel delivery across Samarkand.</h1>
+        <p class="lead">
+          Quote exact delivery fees up to 30 kg, pick a 3-hour collection window up to 14 days ahead,
+          and manage or cancel scheduled dispatches online.
+        </p>
+        <p id="demo-note" class="note">
+          Demo service: shipments are stored in memory in this browser tab until you refresh. No real courier is
+          dispatched and nothing is charged. If you use the assistant, your messages and this page's data are sent
+          to the LLM provider you choose below.
+        </p>
+      </section>
+
+      <section id="zones" class="section-block" aria-labelledby="zones-heading">
+        <h2 id="zones-heading">Delivery Zones &amp; Pricing</h2>
+        <p id="rates-note" class="section-note">
+          Base rates cover parcels up to 2.0 kg. Over 2.0 kg, each started kilogram adds the zone's per-kg rate.
+          Express Priority adds $4.50, Saturday/Sunday pickups add $3.00, and fragile handling adds $3.50.
+          Each 3-hour window accepts up to 4 pickups, scheduled today through 14 days ahead.
+        </p>
+        <div id="zones-list" class="zones-grid"></div>
+        <p id="packaging-note" class="note">
+          Parcel weight limits: 0.1 kg to 30.0 kg. We do not carry hazardous or illegal goods, provide refrigerated
+          cold-chain transport, ship outside the Samarkand region, accept online card payments (pay by cash or
+          mobile terminal at pickup), or provide live GPS map tracking.
+        </p>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="quote" class="panel" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Zone &amp; Weight Quote Calculator</h2>
+          <form id="quote-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="quote-zone">Delivery zone</label>
+                <select id="quote-zone" name="zone" required></select>
+              </div>
+              <div class="field">
+                <label for="quote-tier">Service tier</label>
+                <select id="quote-tier" name="serviceTier" required></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="quote-date">Pickup date</label>
+                <input id="quote-date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="quote-window">Pickup window (optional)</label>
+                <select id="quote-window" name="timeWindow"></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="quote-weight">Parcel weight (kg, 0.1–30.0)</label>
+                <input id="quote-weight" name="weightKg" type="number" min="0.1" max="30" step="0.1" value="2.0" required>
+              </div>
+              <div class="field checkbox-field">
+                <label class="checkbox-label" for="quote-fragile">
+                  <input id="quote-fragile" name="fragile" type="checkbox">
+                  Fragile handling (+$3.50)
+                </label>
+              </div>
+            </div>
+            <p id="quote-error" class="field-error" role="alert" hidden></p>
+            <button type="submit">Calculate quote</button>
+          </form>
+          <div id="quote-result" class="result-card" tabindex="-1" hidden></div>
+        </section>
+
+        <section id="dispatch" class="panel" aria-labelledby="dispatch-heading">
+          <h2 id="dispatch-heading">Schedule a Courier Pickup</h2>
+          <form id="dispatch-form" novalidate>
+            <p id="dispatch-error" class="field-error" role="alert" hidden></p>
+            <fieldset>
+              <legend>Route &amp; parcel</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="dispatch-zone">Delivery zone</label>
+                  <select id="dispatch-zone" name="zone" required></select>
+                  <p id="dispatch-zone-error" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="dispatch-tier">Service tier</label>
+                  <select id="dispatch-tier" name="serviceTier" required></select>
+                  <p id="dispatch-serviceTier-error" class="field-error" role="alert" hidden></p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="dispatch-date">Pickup date</label>
+                  <input id="dispatch-date" name="date" type="date" required>
+                  <p id="dispatch-date-error" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="dispatch-window">Pickup window</label>
+                  <select id="dispatch-window" name="timeWindow" required></select>
+                  <p id="dispatch-timeWindow-error" class="field-error" role="alert" hidden></p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="dispatch-weight">Parcel weight (kg, 0.1–30.0)</label>
+                  <input id="dispatch-weight" name="weightKg" type="number" min="0.1" max="30" step="0.1" value="2.0" required>
+                  <p id="dispatch-weightKg-error" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field checkbox-field">
+                  <label class="checkbox-label" for="dispatch-fragile">
+                    <input id="dispatch-fragile" name="fragile" type="checkbox">
+                    Fragile handling (+$3.50)
+                  </label>
+                </div>
+              </div>
+              <p id="dispatch-expectedFeeCents-error" class="field-error" role="alert" hidden></p>
+            </fieldset>
+
+            <div id="dispatch-summary" class="summary-preview" aria-live="polite"></div>
+
+            <fieldset>
+              <legend>Sender &amp; recipient details</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="dispatch-senderFirstName">Sender first name</label>
+                  <input id="dispatch-senderFirstName" name="senderFirstName" autocomplete="given-name" maxlength="60" required>
+                  <p id="dispatch-senderFirstName-error" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="dispatch-senderLastName">Sender last name</label>
+                  <input id="dispatch-senderLastName" name="senderLastName" autocomplete="family-name" maxlength="60" required>
+                  <p id="dispatch-senderLastName-error" class="field-error" role="alert" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="dispatch-senderPhone">Sender phone</label>
+                <input id="dispatch-senderPhone" name="senderPhone" type="tel" autocomplete="tel" maxlength="25" required>
+                <p id="dispatch-senderPhone-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="dispatch-pickupAddress">Pickup street address</label>
+                <input id="dispatch-pickupAddress" name="pickupAddress" autocomplete="street-address" maxlength="160" required>
+                <p id="dispatch-pickupAddress-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="dispatch-recipientName">Recipient name</label>
+                <input id="dispatch-recipientName" name="recipientName" autocomplete="name" maxlength="80" required>
+                <p id="dispatch-recipientName-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="dispatch-recipientAddress">Delivery street address</label>
+                <input id="dispatch-recipientAddress" name="recipientAddress" autocomplete="street-address" maxlength="160" required>
+                <p id="dispatch-recipientAddress-error" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="dispatch-notes">Delivery notes (optional)</label>
+                <textarea id="dispatch-notes" name="notes" rows="2" maxlength="300" placeholder="Gate code, courtyard instructions..."></textarea>
+                <p id="dispatch-notes-error" class="field-error" role="alert" hidden></p>
+              </div>
+            </fieldset>
+
+            <button type="submit">Schedule pickup</button>
+          </form>
+          <div id="dispatch-confirmation" class="confirmation" tabindex="-1" hidden></div>
+        </section>
+      </div>
+
+      <section id="lookup" class="panel section-block" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">Track &amp; Cancel a Shipment</h2>
+        <p id="cancel-note" class="section-note">
+          Look up a scheduled shipment using your tracking code and the sender's last name (for example, demo
+          shipment <strong>SM-2041</strong> under last name <strong>Tursunov</strong>, or same-day demo
+          <strong>SM-6198</strong> under <strong>Nazarova</strong>). Cancelling before pickup day is free ($0.00 fee,
+          full refund); same-day cancellation carries a $5.00 fee capped at the shipment total.
+        </p>
+        <form id="lookup-form" class="field-row" novalidate>
+          <div class="field">
+            <label for="lookup-code">Tracking code</label>
+            <input id="lookup-code" name="code" autocomplete="off" maxlength="12" placeholder="SM-2041" required>
+            <p id="lookup-code-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="lookup-lastName">Sender last name</label>
+            <input id="lookup-lastName" name="lastName" autocomplete="family-name" maxlength="60" placeholder="Tursunov" required>
+            <p id="lookup-lastName-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <div class="field lookup-submit">
+            <button type="submit">Find shipment</button>
+          </div>
+        </form>
+        <p id="lookup-error" class="field-error" role="alert" hidden></p>
+        <div id="lookup-result" class="result-card" tabindex="-1" hidden></div>
+        <p id="cancel-error" class="field-error" role="alert" hidden></p>
+        <button id="cancel-shipment-btn" type="button" class="danger-btn" hidden>Cancel shipment</button>
+      </section>
+
+      <section id="partner" class="panel section-block" aria-labelledby="partner-heading">
+        <h2 id="partner-heading">Local Artisan Partner</h2>
+        <p id="boutique-partner-note">
+          Looking for handmade Samarkand ceramics, silk textiles, or embroidered footwear to ship? Visit our partner
+          <a id="boutique-partner-link" href="https://samarkand-boutique.vercel.app/">Registon Craft &amp; Footwear</a>. We handle
+          delivery only and cannot sell boutique items directly.
+        </p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Samarkand Express Courier</h2>
+        <p>
+          Get instant delivery quotes, check pickup windows, schedule or cancel a shipment, look up tracking status,
+          or ask our partner Registon Craft &amp; Footwear what handmade goods it offers.
+        </p>
+        <p class="assistant-note">
+          Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm
+          anything that cannot be undone before it happens.
+        </p>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <p id="contact-line">
+        Samarkand Express Courier · 18 Mirzo Ulugbek Street, Samarkand · +998 66 235 01 40 ·
+        dispatch@samarkand-courier.example
+      </p>
+      <p id="hours-line">
+        Pickup windows daily: 09:00-12:00, 13:00-17:00, 18:00-21:00 · Dispatch desk: 08:00-21:00
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "samarkand_courier"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

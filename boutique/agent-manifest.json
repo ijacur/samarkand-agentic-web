@@ -1,0 +1,83 @@
+{
+  "brand": "Registon Craft & Footwear Assistant",
+  "networks": [
+    {
+      "name": "samarkand_boutique",
+      "front_man": "boutique_assistant",
+      "hocon": "./samarkand_boutique.network.json",
+      "description": "Check artisan footwear, apparel, and ceramic stock and quotes, update your bag, place an order with confirmation, look up an order, or ask Samarkand Express Courier.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which sizes are in stock for the Registon Leather Ankle Boots, and how much would 2 pairs delivered to city-center cost?",
+        "Add 1 Samarkand Lagan & Tea Set (one-size) to my bag.",
+        "Check the status of order RC-4812 for last name Karimov.",
+        "Can Samarkand Express Courier tell me what fragile parcel limits apply to a 3.2 kg ceramic set?",
+        "Can I apply a promo code or pay with a credit card right here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://samarkand-courier.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls local boutique actions and approved partner origins in allowed_peers after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "samarkand_boutique",
+    "front_man": "boutique_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "samarkand_boutique",
+        "front_man": "boutique_assistant",
+        "aliases": [
+          "samarkand_boutique",
+          "boutique_assistant"
+        ],
+        "url": "samarkand_boutique"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "check_item_quote",
+      "add_to_bag",
+      "set_bag_quantities",
+      "place_boutique_order",
+      "look_up_order"
+    ]
+  }
+}

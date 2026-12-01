@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registon Craft &amp; Footwear — Samarkand Artisan Boutique</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">18 Registon Street · Samarkand</p>
+          <h1>Registon Craft &amp; Footwear</h1>
+          <p class="tagline">Hand-welted boots, silk ikat chapans, suzani jackets, and glazed Rishton &amp; Samarkand ceramics.</p>
+        </div>
+        <div class="bag-badge" aria-label="Shopping bag summary">
+          <span>Bag: <strong id="bag-count">0</strong> items</span>
+          <span>Subtotal: <strong id="bag-subtotal">$0.00</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="facts-banner" aria-label="Store notices and policies">
+        <p id="demo-note">Stateless showcase store for Registon Craft &amp; Footwear. Orders placed in this browser stay in this session only; no payment is charged. The assistant sends your messages and this page's data to the AI provider you choose.</p>
+        <div class="facts-grid">
+          <p id="atelier-note">Every pair of boots, handwoven silk ikat chapan, suzani linen jacket, and ceramic set is finished by independent Samarkand workshops near Registon Square.</p>
+          <p id="sizing-note">Footwear uses EU sizing (38–43; Registon boots fit true to size). Silk chapans and suzani jackets use S–XL. Ceramics are one-size sets.</p>
+          <p id="delivery-note">Local Samarkand courier dispatch fees: Old City $6.00, City Center $8.00, Airport &amp; Rail $12.00, Samarkand Suburbs $15.00. Courier orders with fragile ceramics add a one-time $4.00 protective crate fee.</p>
+          <p id="pickup-note">Atelier pickup at 18 Registon Street is free ($0.00 dispatch fee and $0.00 crate fee). Ready orders are held for 7 days.</p>
+          <p id="contact-line">Atelier desk: +998 66 235 41 18 · Email: atelier@registoncraft.example · 18 Registon Street, Samarkand</p>
+          <p id="hours-line">Atelier hours: Daily, 09:00–19:00 (Samarkand local time)</p>
+        </div>
+        <p id="courier-partner-note">Need live courier pickup slots, fragile parcel weight limits, or express delivery windows? Ask <a id="courier-partner-link" href="https://samarkand-courier.vercel.app/">Samarkand Express Courier</a>.</p>
+      </section>
+
+      <div class="store-layout">
+        <section class="catalog-section" aria-labelledby="catalog-heading">
+          <div class="section-head">
+            <h2 id="catalog-heading">Artisan Catalog</h2>
+            <div class="filter-bar" role="group" aria-label="Filter catalog by category">
+              <button id="filter-all" type="button" class="filter-btn active" aria-pressed="true">All</button>
+              <button id="filter-footwear" type="button" class="filter-btn" aria-pressed="false">footwear</button>
+              <button id="filter-apparel" type="button" class="filter-btn" aria-pressed="false">apparel</button>
+              <button id="filter-ceramics" type="button" class="filter-btn" aria-pressed="false">ceramics</button>
+            </div>
+          </div>
+          <p id="catalog-error" class="error-banner" role="alert" hidden></p>
+          <div id="catalog-list" class="catalog-grid"></div>
+        </section>
+
+        <aside class="sidebar-stack">
+          <section class="panel" aria-labelledby="bag-heading">
+            <h2 id="bag-heading">Your Bag</h2>
+            <div class="bag-meta">
+              <span>Weight: <strong id="bag-weight">0 kg</strong></span>
+              <span>Bag version: <strong id="bag-version">0</strong></span>
+            </div>
+            <p id="bag-error" class="error-banner" role="alert" hidden></p>
+            <div id="bag-items" class="bag-items"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="checkout-heading">
+            <h2 id="checkout-heading">Checkout</h2>
+            <form id="checkout-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" name="firstName" type="text" maxlength="60" required>
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" type="text" maxlength="60" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" maxlength="120" required>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone (at least 7 digits)</label>
+                <input id="phone" name="phone" type="tel" maxlength="25" required>
+              </div>
+
+              <div class="field">
+                <label for="fulfillment">Fulfillment</label>
+                <select id="fulfillment" name="fulfillment">
+                  <option value="pickup" selected>Atelier Pickup — Free ($0.00)</option>
+                  <option value="courier">Local Courier Dispatch</option>
+                </select>
+              </div>
+
+              <div id="zone-field" class="field" hidden>
+                <label for="zone">Courier zone</label>
+                <select id="zone" name="zone">
+                  <option value="">Select a Samarkand zone</option>
+                  <option value="old-city">Old City (Registon &amp; Siab) — $6.00</option>
+                  <option value="city-center">City Center (University Blvd) — $8.00</option>
+                  <option value="airport-rail">Airport &amp; Rail Station — $12.00</option>
+                  <option value="samarkand-suburbs">Samarkand Suburbs — $15.00</option>
+                </select>
+              </div>
+
+              <div id="address-field" class="field" hidden>
+                <label for="address">Samarkand delivery address</label>
+                <input id="address" name="address" type="text" maxlength="300">
+              </div>
+
+              <div class="field">
+                <label for="notes">Order notes (optional)</label>
+                <textarea id="notes" name="notes" rows="2" maxlength="300"></textarea>
+              </div>
+
+              <dl class="quote-summary">
+                <dt>Subtotal</dt>
+                <dd id="checkout-subtotal">$0.00</dd>
+                <dt>Courier dispatch</dt>
+                <dd id="checkout-dispatch">$0.00</dd>
+                <dt>Fragile crate fee</dt>
+                <dd id="checkout-fragile">$0.00</dd>
+                <dt class="total-label">Total</dt>
+                <dd id="checkout-total" class="total-value">$0.00</dd>
+              </dl>
+
+              <p id="checkout-error" class="error-banner" role="alert" hidden></p>
+              <button id="checkout-submit" type="submit" class="primary-btn">Place boutique order</button>
+            </form>
+
+            <div id="order-confirmation" class="confirmation-box" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="panel" aria-labelledby="lookup-heading">
+            <h2 id="lookup-heading">Order Lookup</h2>
+            <p class="helper-text">Enter your exact order code and last name. Test order available: code <code>RC-4812</code> with last name <code>Karimov</code> (or <code>RC-7390</code> / <code>Azizova</code>).</p>
+            <form id="lookup-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="lookup-code">Order code</label>
+                  <input id="lookup-code" name="code" type="text" maxlength="20" placeholder="RC-4812" required>
+                </div>
+                <div class="field">
+                  <label for="lookup-last-name">Last name</label>
+                  <input id="lookup-last-name" name="lastName" type="text" maxlength="60" placeholder="Karimov" required>
+                </div>
+              </div>
+              <p id="lookup-error" class="error-banner" role="alert" hidden></p>
+              <button id="lookup-submit" type="submit" class="secondary-btn">Look up order</button>
+            </form>
+            <div id="lookup-result" class="lookup-box" aria-live="polite" hidden></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Registon Craft &amp; Footwear</h2>
+        <p>Check live sizes and prices, calculate pickup or courier totals, update your bag, place an order with your confirmation, look up an order by code and last name, or ask Samarkand Express Courier about delivery scheduling.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "brand": "Samarkand Express Courier Assistant",
+  "networks": [
+    {
+      "name": "samarkand_courier",
+      "front_man": "courier_assistant",
+      "hocon": "./samarkand_courier.network.json",
+      "description": "Quote Samarkand courier fees, check dispatch windows, schedule or cancel pickups, look up shipments, and ask Registon Craft & Footwear.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What delivery zones and rates do you offer, and how much would a 3.2 kg fragile express parcel to city-center cost this Saturday?",
+        "Check shipment SM-2041 under sender last name Tursunov and today's cancellation fee.",
+        "Cancel shipment SM-6198 for sender last name Nazarova.",
+        "What handmade leather boots or fragile ceramic sets does Registon Craft & Footwear offer?",
+        "Can you insure a 35 kg parcel or deliver outside Samarkand?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://samarkand-boutique.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls local courier actions and approved partner origins in allowed_peers after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "samarkand_courier",
+    "front_man": "courier_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "samarkand_courier",
+        "front_man": "courier_assistant",
+        "aliases": [
+          "samarkand_courier",
+          "courier_assistant"
+        ],
+        "url": "samarkand_courier"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_courier_state",
+      "quote_delivery",
+      "schedule_delivery",
+      "look_up_shipment",
+      "cancel_shipment",
+      "schedule_courier_from_partner"
+    ]
+  }
+}

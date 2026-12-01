@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "samarkand_boutique",
+      "front_man": "boutique_assistant",
+      "aliases": [
+        "samarkand_boutique",
+        "boutique_assistant"
+      ],
+      "url": "samarkand_boutique"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

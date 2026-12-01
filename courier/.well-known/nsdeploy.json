@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "samarkand_courier",
+      "front_man": "courier_assistant",
+      "aliases": [
+        "samarkand_courier",
+        "courier_assistant"
+      ],
+      "url": "samarkand_courier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

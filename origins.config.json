@@ -1,0 +1,11 @@
+{
+  "local": {
+    "boutiqueOrigin": "http://127.0.0.1:8080",
+    "courierOrigin": "http://localhost:8081"
+  },
+  "production": {
+    "boutiqueOrigin": "https://samarkand-boutique.vercel.app",
+    "courierOrigin": "https://samarkand-courier.vercel.app"
+  },
+  "active": "production"
+}
