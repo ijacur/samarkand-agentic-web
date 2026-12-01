@@ -2,6 +2,8 @@
 
 A two-site federated web storefront & local courier network built for the **Open Agentic Web Challenge** using the official [`cognizant-ai-labs/agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) `agentify-website` standard and unmodified [`nsdeploy`](https://github.com/cognizant-ai-lab/nsdeploy) browser runtime (`commit 53a787c`, Apache License 2.0).
 
+- **Source Repository:** <https://github.com/ijacur/samarkand-agentic-web>
+
 ## Live Deployments (Two Separate Origins)
 
 - **Site 1 — Registon Craft & Footwear (`boutique/`)**
